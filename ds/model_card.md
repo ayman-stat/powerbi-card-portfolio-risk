@@ -1,5 +1,19 @@
 # Model card: card portfolio risk
 
+[Project overview](../README.md) · [Research and reproduction](README.md) · [Architecture](../docs/architecture.md) · [Recorded metrics](reports/metrics.json)
+
+## Model status and approval boundary
+
+**Status:** independent historical public-data analysis; not approved or deployed for live decisions. Report benchmarks are retained for reproducibility. Challenger recommendations are candidates for prospective validation, not release approvals.
+
+**Evidence boundary:** The PD and fraud models use distinct historical datasets; the fraud features include provider-generated PCA with potential temporal leakage. Subgroup diagnostics are not a legal fairness assessment.
+
+**Release acceptance:** Require independent risk approval, current issuer data, calibrated probabilities, documented reason codes, review capacity, and monitoring of subgroup outcomes. Do not withhold mandatory fraud review to create a holdout; any intervention experiment requires risk/legal approval and a safe design.
+
+**Operational ownership:** a real deployment would require named business, data and model-risk owners, documented approval, monitoring and rollback. Thresholds below are proposed operating rules, not evidence that monitoring is running.
+
+---
+
 Two models, one section each. Both are reproduced from `etl/build_data.py` and evaluated in
 [`notebooks/02_pd_scorecard`](notebooks/02_pd_scorecard.ipynb) and [`notebooks/03_fraud_model`](notebooks/03_fraud_model.ipynb).
 Owner: Mohamed Ayman (portfolio project). Status: demonstration models on public data, not approved for lending or
@@ -142,5 +156,4 @@ clock hours (investigate above 0.10; act above 0.25 on a top-10 SHAP feature or 
 falls); precision of the review queue at the budget (retrain if below 50% for three days). Weekly: recall on confirmed
 fraud including later chargebacks (retrain if below 70%); expected vs observed fraud count (re-estimate the correction
 if the ratio leaves 0.5-2). Retrain daily on a rolling window. Shadow-score the challenger for two weeks and promote it
-if its PR AUC lead holds with a paired interval above zero. Send a random 5% of alerts to a no-review holdout to measure
-the loss actually prevented.
+if its PR AUC lead holds with a paired interval above zero. Measure loss prevention with a risk-approved safe evaluation design; do not suppress mandatory fraud review or expose customers to avoidable loss for experimental purposes.
