@@ -5,3 +5,5 @@ scipy>=1.13
 matplotlib>=3.9
 pytest>=8
 ruff>=0.6
+lightgbm>=4.5,<5
+optuna>=4,<5
