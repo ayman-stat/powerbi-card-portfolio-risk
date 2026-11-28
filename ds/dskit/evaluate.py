@@ -173,8 +173,10 @@ def regression_metrics(y, yhat) -> dict:
     nz = y != 0
     absolute_total, actual_total = np.abs(y).sum(), y.sum()
     return {"mae": mean_absolute_error(y, yhat), "rmse": float(np.sqrt(mean_squared_error(y, yhat))),
-            "mape": float(np.mean(np.abs((y[nz] - yhat[nz]) / y[nz]))) if nz.any() else np.nan, "wape": float(np.abs(y - yhat).sum() / absolute_total) if absolute_total else np.nan,
-            "rmspe": float(np.sqrt(np.mean(((y[nz] - yhat[nz]) / y[nz]) ** 2))) if nz.any() else np.nan, "bias_pct": float((yhat.sum() - actual_total) / actual_total) if actual_total else np.nan,
+            "mape": float(np.mean(np.abs((y[nz] - yhat[nz]) / y[nz]))) if nz.any() else np.nan,
+            "wape": float(np.abs(y - yhat).sum() / absolute_total) if absolute_total else np.nan,
+            "rmspe": float(np.sqrt(np.mean(((y[nz] - yhat[nz]) / y[nz]) ** 2))) if nz.any() else np.nan,
+            "bias_pct": float((yhat.sum() - actual_total) / actual_total) if actual_total else np.nan,
             "r2": r2_score(y, yhat)}
 
 
