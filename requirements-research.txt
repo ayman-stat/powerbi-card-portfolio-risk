@@ -1,0 +1,11 @@
+# Research and report rebuild environment (Python 3.12).
+# Minimum versions in requirements-ci.txt are not a locked environment.
+-r requirements-ci.txt
+statsmodels
+shap
+openpyxl
+xlrd
+pyarrow
+jupytext
+nbconvert
+ipykernel
