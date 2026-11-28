@@ -1,4 +1,4 @@
-# Card Portfolio & Risk
+# Credit Risk & Fraud Analytics | Scorecards and Decision Policies
 
 [![ci](https://github.com/ayman-stat/powerbi-card-portfolio-risk/actions/workflows/ci.yml/badge.svg)](https://github.com/ayman-stat/powerbi-card-portfolio-risk/actions/workflows/ci.yml)
 
@@ -8,13 +8,23 @@ The analysis a card network's advisory team delivers to an issuing bank: portfol
 
 ![Portfolio](docs/img/01-portfolio.png)
 
+## Decision context
+
+Prioritise credit-line reviews and fraud investigations under risk and capacity constraints.
+
+**Evidence boundary:** Default and fraud datasets represent distinct populations and periods. Detection at a review threshold is not prevention; fairness ratios are diagnostics, not legal or comprehensive fairness certification.
+
+**Release gate:** Before operational use, validate on recent issuer data, assess subgroup uncertainty, calibration, reason codes and regulatory requirements with risk owners.
+
+This is an independent public-data case study, not a deployed client system. See the [architecture and reproducibility guide](docs/architecture.md) and the [model card](ds/model_card.md).
+
 ## What the data says
 
 - 1 in 5 cardholders defaulted the following month; those already late on a recent statement defaulted at 47%.
-- Two months late is the point of no return: 69% default the next month; only 1 in 4 past-due accounts cures each month.
+- Two months late is a high-risk state: 69% default the next month; only 1 in 4 past-due accounts cures each month.
 - Behaviour score: hold-out AUC 0.78 (Gini 0.55, KS 0.42) vs 0.74 for logistic regression, with no demographic inputs.
 - Reviewing lines below a score of 525 targets 31% of accounts and catches 63% of defaults (54% of expected loss).
-- Fraud: reviewing the riskiest 0.1% of transactions stops 76% of fraud at 83% precision, tested forward in time.
+- Fraud: reviewing the riskiest 0.1% of transactions identifies 76% of labelled fraudulent transactions at 83% precision, tested forward in time.
 
 ## Pages
 
@@ -75,6 +85,16 @@ python build/report.py        # writes the PBIR report
 ```
 
 The report and model are generated from code (`build/`, using a shared design toolkit), so every visual, measure and page is reviewable in a diff.
+
+## Engineering checks
+
+```bash
+python -m pip install -r requirements-ci.txt
+ruff check ds tests
+pytest -q
+```
+
+These synthetic-data checks do not regenerate the datasets, execute all research notebooks, or validate the Power BI report in Desktop. For the full data-science workflow, follow [ds/README.md](ds/README.md).
 
 ## Limitations
 

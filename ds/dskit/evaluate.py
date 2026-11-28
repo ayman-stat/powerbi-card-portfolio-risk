@@ -138,17 +138,21 @@ def threshold_table(y, p, shares=None, benefit_tp: float = 1.0, cost_fp: float =
     = benefit_tp * TP (or the captured `value`) - cost_fp * FP - cost_fn * FN."""
     y, p = np.asarray(y).astype(int), np.asarray(p)
     shares = shares if shares is not None else [0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.75, 1.0]
+    if len(y) == 0 or len(y) != len(p):
+        raise ValueError("y and p must be non-empty and have equal length")
     order = np.argsort(-p)
     rows = []
     for s in shares:
-        k = max(1, int(round(s * len(y))))
+        if not 0 <= s <= 1:
+            raise ValueError("target shares must be between 0 and 1")
+        k = max(1, int(round(s * len(y)))) if s > 0 else 0
         sel = np.zeros(len(y), bool)
         sel[order[:k]] = True
         tp, fp = int((sel & (y == 1)).sum()), int((sel & (y == 0)).sum())
         fn = int((~sel & (y == 1)).sum())
         gain = float(np.asarray(value)[sel & (y == 1)].sum()) if value is not None else benefit_tp * tp
-        rows.append({"target_share": s, "threshold": float(p[order[k - 1]]), "alerts": k, "tp": tp, "fp": fp,
-                     "precision": tp / k, "recall": tp / max(1, y.sum()), "net_value": gain - cost_fp * fp - cost_fn * fn})
+        rows.append({"target_share": s, "threshold": float(p[order[k - 1]]) if k else np.nan, "alerts": k, "tp": tp, "fp": fp,
+                     "precision": tp / k if k else np.nan, "recall": tp / max(1, y.sum()), "net_value": gain - cost_fp * fp - cost_fn * fn})
     return pd.DataFrame(rows)
 
 
@@ -160,16 +164,19 @@ def segment_performance(df: pd.DataFrame, segment: str, y: str, p: str, min_n: i
             continue
         rows.append({segment: seg, "rows": len(g), "base_rate": g[y].mean(), "mean_pred": g[p].mean(),
                      "calibration_ratio": g[p].mean() / max(1e-9, g[y].mean()), "auc": roc_auc_score(g[y], g[p])})
-    return pd.DataFrame(rows).set_index(segment).round(4)
+    return pd.DataFrame(rows, columns=[segment, "rows", "base_rate", "mean_pred", "calibration_ratio", "auc"]).set_index(segment).round(4)
 
 
 # ------------------------------------------------------------------ regression / forecasting
 def regression_metrics(y, yhat) -> dict:
     y, yhat = np.asarray(y, float), np.asarray(yhat, float)
     nz = y != 0
+    absolute_total, actual_total = np.abs(y).sum(), y.sum()
     return {"mae": mean_absolute_error(y, yhat), "rmse": float(np.sqrt(mean_squared_error(y, yhat))),
-            "mape": float(np.mean(np.abs((y[nz] - yhat[nz]) / y[nz]))), "wape": float(np.abs(y - yhat).sum() / np.abs(y).sum()),
-            "rmspe": float(np.sqrt(np.mean(((y[nz] - yhat[nz]) / y[nz]) ** 2))), "bias_pct": float((yhat.sum() - y.sum()) / y.sum()),
+            "mape": float(np.mean(np.abs((y[nz] - yhat[nz]) / y[nz]))) if nz.any() else np.nan,
+            "wape": float(np.abs(y - yhat).sum() / absolute_total) if absolute_total else np.nan,
+            "rmspe": float(np.sqrt(np.mean(((y[nz] - yhat[nz]) / y[nz]) ** 2))) if nz.any() else np.nan,
+            "bias_pct": float((yhat.sum() - actual_total) / actual_total) if actual_total else np.nan,
             "r2": r2_score(y, yhat)}
 
 
