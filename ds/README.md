@@ -6,6 +6,10 @@ the raw data, reproduce every published number first, and then test them properl
 and a monotone challenger for PD, a value-based review threshold for fraud, calibration, fairness at the cutoff,
 explainability and drift.
 
+[Project overview](../README.md) · [Model card](model_card.md) · [Architecture](../docs/architecture.md) · [Metrics](reports/metrics.json)
+
+> Research and report benchmarks are distinct from a production deployment. Model recommendations require prospective validation before operational adoption.
+
 ## Lifecycle
 
 | Stage | Notebook | Key output |
@@ -65,6 +69,8 @@ More: [roll rates](figures/01-roll-rates.png), [information value](figures/01-in
 [fraud calibration](figures/03-calibration.png), [fraud SHAP](figures/03-shap-beeswarm.png), [drift monitor](figures/03-drift-monitor.png).
 
 ## Reproduce
+
+Install the CI dependencies first with `python -m pip install -r requirements-ci.txt` (includes Ruff, pytest, LightGBM and Optuna). The notebook-specific dependencies and commands follow. Record the exact environment and raw-data version when reproducing results.
 
 The raw files are not in the repo (licences allow redistribution, but they are large). Put them where `etl/build_data.py`
 expects them: `.raw/uci/default of credit card clients.xls` (UCI) and `.raw/fraud/creditcard.pq` (OpenML 1597). Then,
