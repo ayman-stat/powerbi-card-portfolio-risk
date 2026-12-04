@@ -2,7 +2,7 @@
 
 **Behavioural scorecards and capacity-constrained fraud review** · Banking / Payments
 
-[![ci](https://github.com/ayman-stat/powerbi-card-portfolio-risk/actions/workflows/ci.yml/badge.svg)](https://github.com/ayman-stat/powerbi-card-portfolio-risk/actions/workflows/ci.yml) · [Research notebooks](ds/README.md) · [Model card](ds/model_card.md) · [Architecture](docs/architecture.md) · [Portfolio](https://mohamedaymanstat.vercel.app) · [CV](https://mohamedaymanstat.vercel.app/resume.pdf)
+[![ci](https://github.com/ayman-stat/powerbi-card-portfolio-risk/actions/workflows/ci.yml/badge.svg)](https://github.com/ayman-stat/powerbi-card-portfolio-risk/actions/workflows/ci.yml) · [Research notebooks](ds/README.md) · [Model card](ds/model_card.md) · [Architecture](docs/architecture.md) · [Case study](https://mohamedaymanstat.vercel.app/case-studies/card-portfolio-risk) · [Portfolio](https://mohamedaymanstat.vercel.app) · [CV](https://mohamedaymanstat.vercel.app/resume.pdf)
 
 **Business question:** Which card accounts need a credit-line review, and which transactions should a fixed-size fraud team check first?
 
@@ -130,4 +130,4 @@ These synthetic-data checks do not regenerate the datasets, execute all research
 
 Mohamed Ayman, Senior Data Scientist: customer analytics, experimentation and applied statistics. Open to senior roles (remote, or relocating to KSA, UAE or Qatar), part-time contracts and scoped projects.
 
-[Portfolio](https://mohamedaymanstat.vercel.app) · [CV (PDF)](https://mohamedaymanstat.vercel.app/resume.pdf) · [Freelance services](https://mohamedaymanstat.vercel.app/freelance) · [LinkedIn](https://www.linkedin.com/in/mohamed-ghareb/) · [GitHub](https://github.com/ayman-stat)
+[Hire me](https://mohamedaymanstat.vercel.app/hire) · [Consulting services](https://mohamedaymanstat.vercel.app/services) · [Case study](https://mohamedaymanstat.vercel.app/case-studies/card-portfolio-risk) · [Portfolio](https://mohamedaymanstat.vercel.app) · [CV (PDF)](https://mohamedaymanstat.vercel.app/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/mohamed-ghareb/) · [GitHub](https://github.com/ayman-stat)
