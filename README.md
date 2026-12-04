@@ -2,17 +2,17 @@
 
 **Behavioural scorecards and capacity-constrained fraud review** · Banking / Payments
 
-[![ci](https://github.com/ayman-stat/powerbi-card-portfolio-risk/actions/workflows/ci.yml/badge.svg)](https://github.com/ayman-stat/powerbi-card-portfolio-risk/actions/workflows/ci.yml) · [Research notebooks](ds/README.md) · [Model card](ds/model_card.md) · [Architecture](docs/architecture.md) · [Portfolio](https://github.com/ayman-stat)
+[![ci](https://github.com/ayman-stat/powerbi-card-portfolio-risk/actions/workflows/ci.yml/badge.svg)](https://github.com/ayman-stat/powerbi-card-portfolio-risk/actions/workflows/ci.yml) · [Research notebooks](ds/README.md) · [Model card](ds/model_card.md) · [Architecture](docs/architecture.md) · [Portfolio](https://mohamedaymanstat.vercel.app) · [CV](https://mohamedaymanstat.vercel.app/resume.pdf)
 
-Prioritizing credit-line reviews and fraud investigations with distinct datasets and validation designs.
+**Business question:** Which card accounts need a credit-line review, and which transactions should a fixed-size fraud team check first?
 
 | Dataset / evidence | Scale or validation | Headline result |
 | :--- | :--- | :--- |
-| 30,000 cardholders | 284,807 transactions | 0.790 challenger fraud PR AUC |
+| 30,000 cardholders (default data) · 284,807 transactions (fraud data) | Hold-out PD test · forward-in-time fraud test | 0.790 fraud PR AUC for the challenger vs 0.742 for the champion |
 
-**Decision takeaway:** The monotone PD challenger matches the report benchmark; the unweighted fraud challenger improves average precision without increasing recall at the 0.1% review budget.
+**Recommendation:** The monotone PD challenger matches the report benchmark; the unweighted fraud challenger improves average precision without increasing recall at the 0.1% review budget.
 
-> Independent public-data case study. Results are historical analyses or offline simulations unless explicitly identified as randomized experimental estimates; no client deployment is claimed.
+> **Evidence type: public data.** UCI Default of Credit Card Clients (30,000 Taiwanese cardholders, 2005) and the ULB/Worldline Credit Card Fraud Detection set (284,807 European transactions, Sep 2013). The two are separate populations and are never joined. Results are historical analyses or offline simulations unless explicitly identified as randomized experimental estimates. No client or employer data is used, and no deployment is claimed.
 
 [![Portfolio — report preview](docs/img/01-portfolio.png)](docs/img/01-portfolio.png)
 
@@ -126,4 +126,8 @@ These synthetic-data checks do not regenerate the datasets, execute all research
 - [Telecom Churn & Subscriber Value](https://github.com/ayman-stat/powerbi-telecom-churn-value): Telecom / CVM
 
 ---
-Mohamed Ayman, Senior Data Scientist  ·  [Portfolio](https://mohamedaymanstat.vercel.app)  ·  [GitHub](https://github.com/ayman-stat)  ·  [LinkedIn](https://www.linkedin.com/in/mohamed-ghareb/)
+## Work with me
+
+Mohamed Ayman, Senior Data Scientist: customer analytics, experimentation and applied statistics. Open to senior roles (remote, or relocating to KSA, UAE or Qatar), part-time contracts and scoped projects.
+
+[Portfolio](https://mohamedaymanstat.vercel.app) · [CV (PDF)](https://mohamedaymanstat.vercel.app/resume.pdf) · [Freelance services](https://mohamedaymanstat.vercel.app/freelance) · [LinkedIn](https://www.linkedin.com/in/mohamed-ghareb/) · [GitHub](https://github.com/ayman-stat)
